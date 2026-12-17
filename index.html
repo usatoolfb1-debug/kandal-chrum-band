@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0d12" />
+  <title>តន្រ្តីកណ្តោលជ្រុំ — KANDAL CHRUM BAND</title>
+
+  <!-- Google Fonts: Moul (Band Title) & Kantumruy Pro (Khmer UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. RESET & DESIGN TOKENS
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-outer: #e2e8f0;
+      --bg-app: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-gold: rgba(217, 119, 6, 0.35);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --gold-dark: #92400e;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-light: #fef3c7;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --sky: #0284c7;
+      --sky-bg: #f0f9ff;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       2. APP SHELL
+       ========================================================= */
+    .app-wrapper {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.16);
+    }
+
+    /* =========================================================
+       3. LUXURY OBSIDIAN & GOLD HEADER
+       ========================================================= */
+    .band-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(145deg, #0d0d12 0%, #161310 55%, #1a1610 100%);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Floating Gold Light Particles */
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(245, 158, 11, 0.35) 55%, transparent 75%);
+      pointer-events: none;
+      z-index: 1;
+      animation: floatSparkle var(--dur, 4.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-10px) scale(1.3); opacity: 0.95; }
+    }
+
+    /* Header Logo Button */
+    .logo-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #12100b;
+      border: 2px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.4), inset 0 0 8px rgba(254, 240, 138, 0.15);
+      padding: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.18s ease;
+    }
+
+    .logo-btn:active {
+      transform: scale(0.95);
+    }
+
+    .logo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    /* Shimmering Gold Khmer Moul Title */
+    .brand-text-wrap {
+      flex: 1;
+      min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-family: 'Moul', serif;
+      font-size: 19px;
+      line-height: 1.45;
+      background: linear-gradient(
+        110deg,
+        #b45309 0%,
+        #d97706 20%,
+        #fef08a 45%,
+        #f59e0b 65%,
+        #b45309 85%,
+        #f59e0b 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 3.8s linear infinite, goldGlow 3s ease-in-out infinite;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(253, 230, 138, 0.85);
+      margin-top: 1px;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    @keyframes goldGlow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.45)); }
+      50% { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.85)); }
+    }
+
+    /* =========================================================
+       4. MAIN CONTENT AREA
+       ========================================================= */
+    .main-content {
+      flex: 1;
+      padding: 16px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Category Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill.active {
+      background: #0f172a;
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.5);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    /* =========================================================
+       5. EVENT CARDS
+       ========================================================= */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gig-card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .date-badge {
+      width: 54px;
+      height: 60px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #0f172a, #1e293b);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-badge-month {
+      font-size: 10px;
+      font-weight: 600;
+      color: #fde68a;
+      line-height: 1.1;
+    }
+
+    .date-badge-day {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .gig-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .badges-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-type {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .badge-confirmed { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .badge-pending   { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .badge-completed { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .badge-cancelled { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+
+    .bookmark-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .bookmark-btn.saved {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .gig-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    .gig-meta-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .meta-icon {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+    }
+
+    .gig-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn-tg {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: #bae6fd;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    .empty-state p {
+      font-size: 12.5px;
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       6. CALENDAR TAB
+       ========================================================= */
+    .calendar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-month-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cal-today-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .cal-day.booked {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .cal-day.selected {
+      background: #0f172a !important;
+      color: #fde68a !important;
+      border: 1px solid #f59e0b !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 2px;
+    }
+
+    .cal-dot-booked {
+      background: #d97706;
+    }
+
+    .cal-day.selected .cal-dot-booked {
+      background: #fde047;
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .available-banner {
+      background: var(--emerald-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      color: #065f46;
+    }
+
+    .available-banner h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .available-banner p {
+      font-size: 12.5px;
+      color: #047857;
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       7. BOTTOM NAVIGATION BAR (4 ITEMS, ADMIN HIDDEN)
+       ========================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 14px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      position: relative;
+      transition: all 0.16s ease;
+    }
+
+    .nav-item.active {
+      color: #b45309;
+      background: #fffbeb;
+    }
+
+    .nav-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -5px;
+      right: -9px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       8. MODALS & OVERLAYS
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.sheet {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop.sheet {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: slideUp 0.2s ease-out;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-backdrop.sheet .modal-card {
+      border-radius: 24px 24px 0 0;
+      max-width: 480px;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop.sheet .modal-card {
+        border-radius: 24px;
+      }
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* =========================================================
+       9. PIN KEYPAD MODAL
+       ========================================================= */
+    .pin-card {
+      max-width: 330px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .pin-shield {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: #0f172a;
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 20px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #d97706;
+      border-color: #d97706;
+      transform: scale(1.1);
+    }
+
+    .pin-error-msg {
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    .pin-key {
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, transform 0.1s;
+    }
+
+    .pin-key:active {
+      background: #fde68a;
+      transform: scale(0.95);
+    }
+
+    .pin-key-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================
+       10. ADMIN OVERLAY & FORMS
+       ========================================================= */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg-outer);
+      display: flex;
+      justify-content: center;
+    }
+
+    .admin-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .admin-topbar {
+      background: linear-gradient(145deg, #0d0d12, #1a1610);
+      color: #ffffff;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-lock-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 30px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.dark {
+      background: #0f172a;
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-card.dark .stat-label {
+      color: #fde68a;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .btn-primary-gold {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
+      margin-bottom: 16px;
+    }
+
+    .btn-primary-gold:active {
+      transform: scale(0.98);
+    }
+
+    /* Admin Gig Item */
+    .admin-gig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-gig-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .admin-gig-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-edit { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .btn-del  { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
+
+    .finance-strip {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .client-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .money-row {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold-bright);
+      background: #ffffff;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .price-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .btn-dark-gold {
+      padding: 11px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .btn-danger {
+      padding: 11px;
+      border-radius: 12px;
+      background: #e11d48;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* Settings Box */
+    .settings-section {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .settings-section h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 90%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fef3c7;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      animation: slideUp 0.2s ease-out;
+      text-align: center;
+    }
+
+    .toast.error {
+      background: #be123c;
+      color: #ffffff;
+      border-color: #fda4af;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       MAIN APP SHELL
+       ========================================================= -->
+  <div class="app-wrapper">
+
+    <!-- LUXURY OBSIDIAN HEADER -->
+    <header class="band-header">
+      <!-- Floating Gold Sparkles -->
+      <span class="sparkle" style="width:6px;height:6px;top:16%;left:14%;--dur:4.2s;--delay:0s;"></span>
+      <span class="sparkle" style="width:4px;height:4px;top:68%;left:32%;--dur:5.4s;--delay:1.1s;"></span>
+      <span class="sparkle" style="width:7px;height:7px;top:24%;right:18%;--dur:4.8s;--delay:0.6s;"></span>
+      <span class="sparkle" style="width:5px;height:5px;bottom:18%;right:8%;--dur:6s;--delay:1.8s;"></span>
+
+      <div class="header-inner">
+        <!-- Gold SVG Emblem Logo (Opens Lightbox) -->
+        <button id="openLogoPreviewBtn" type="button" class="logo-btn" aria-label="មើល Logo ធំ">
+          <svg viewBox="0 0 400 400" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#92400e"/>
+                <stop offset="30%" stop-color="#d97706"/>
+                <stop offset="50%" stop-color="#fef08a"/>
+                <stop offset="75%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#78350f"/>
+              </linearGradient>
+            </defs>
+            <path d="M 52 208 A 150 150 0 0 1 206 50" fill="none" stroke="url(#hdrGold)" stroke-width="20"/>
+            <path d="M 250 58 A 150 150 0 0 1 324 118" fill="none" stroke="url(#hdrGold)" stroke-width="20"/>
+            <path d="M 338 264 A 150 150 0 0 1 92 304" fill="none" stroke="url(#hdrGold)" stroke-width="20"/>
+            <g transform="rotate(-14 200 200)">
+              <text x="200" y="138" text-anchor="middle" fill="url(#hdrGold)" style="font-family:'Moul',serif;font-size:44px;font-weight:700;">តន្ត្រី</text>
+              <text x="200" y="212" text-anchor="middle" fill="url(#hdrGold)" style="font-family:'Moul',serif;font-size:54px;font-weight:700;">កណ្តោលជ្រុំ</text>
+              <text x="235" y="252" text-anchor="middle" fill="url(#hdrGold)" style="font-family:'Kantumruy Pro',sans-serif;font-size:18px;font-weight:700;letter-spacing:1px;">KANDAL CHRUM BAND</text>
+            </g>
+            <g transform="translate(174,274)" fill="url(#hdrGold)">
+              <ellipse cx="11" cy="40" rx="10" ry="7.5" transform="rotate(-20 11 40)"/>
+              <ellipse cx="43" cy="35" rx="10" ry="7.5" transform="rotate(-20 43 35)"/>
+              <rect x="17" y="5" width="6" height="35"/>
+              <rect x="49" y="0" width="6" height="35"/>
+              <polygon points="17,5 55,0 55,9 17,14"/>
+            </g>
+          </svg>
+        </button>
+
+        <!-- Band Title (Secret 5-Tap Admin Trigger) -->
+        <div id="secretBrandTrigger" class="brand-text-wrap" title="តន្រ្តីកណ្តោលជ្រុំ">
+          <h1 class="brand-title">តន្រ្តីកណ្តោលជ្រុំ</h1>
+          <div class="brand-subtitle">KANDAL CHRUM BAND</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN SCROLLABLE CONTENT (3 PUBLIC TABS)
+         ========================================================= -->
+    <main class="main-content">
+
+      <!-- TAB 1: SCHEDULE (កាលវិភាគ) -->
+      <section id="tab-schedule">
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="searchInput" type="text" placeholder="ស្វែងរកឈ្មោះកម្មវិធី ទីតាំង ឬប្រភេទ..." />
+          <button id="clearSearchBtn" type="button" class="clear-search-btn hidden" aria-label="សម្អាត">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div id="typeFilterBar" class="filter-row">
+          <button type="button" class="filter-pill active" data-type="all">ទាំងអស់</button>
+          <button type="button" class="filter-pill" data-type="មង្គលការ">មង្គលការ</button>
+          <button type="button" class="filter-pill" data-type="ហាង/Pub">ហាង/Pub</button>
+          <button type="button" class="filter-pill" data-type="ជប់លៀង/ក្រុមហ៊ុន">ជប់លៀង/ក្រុមហ៊ុន</button>
+          <button type="button" class="filter-pill" data-type="Mini Concert">Mini Concert</button>
+        </div>
+
+        <div id="gigList" class="cards-stack"></div>
+      </section>
+
+      <!-- TAB 2: CALENDAR (ប្រតិទិន) -->
+      <section id="tab-calendar" class="hidden">
+        <div class="calendar-card">
+          <div class="cal-header">
+            <div class="cal-nav-group">
+              <button id="prevMonthBtn" type="button" class="cal-nav-btn" aria-label="ខែមុន">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button id="nextMonthBtn" type="button" class="cal-nav-btn" aria-label="ខែបន្ទាប់">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div id="calendarMonthLabel" class="cal-month-title">ខែធ្នូ 2026</div>
+            <button id="todayBtn" type="button" class="cal-today-btn">ខែនេះ</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <div>អា</div><div>ច</div><div>អ</div><div>ព</div><div>ព្រ</div><div>សុ</div><div>ស</div>
+          </div>
+
+          <div id="calendarGrid" class="cal-grid"></div>
+
+          <div class="cal-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#10b981;"></span>
+              <span>ទំនេរ (Available)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#d97706;"></span>
+              <span>ជាប់រវល់ (Booked)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="calendarDayOutput" class="cards-stack"></div>
+      </section>
+
+      <!-- TAB 3: SAVED (បានរក្សាទុក) -->
+      <section id="tab-saved" class="hidden">
+        <div id="savedList" class="cards-stack"></div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         BOTTOM NAVIGATION BAR (4 ITEMS — NO ADMIN BUTTON)
+         ========================================================= -->
+    <nav class="bottom-nav" aria-label="ម៉ឺនុយខាងក្រោម">
+      <button type="button" class="nav-item active" data-tab="schedule">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </span>
+        <span>កាលវិភាគ</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="calendar">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+        <span>ប្រតិទិន</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="saved">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="navSavedBadge" class="nav-badge hidden">0</span>
+        </span>
+        <span>បានរក្សាទុក</span>
+      </button>
+
+      <a href="https://tragonz.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-item">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span>ទំនាក់ទំនង</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       HIDDEN ADMIN PANEL OVERLAY
+       ========================================================= -->
+  <div id="adminPanelOverlay" class="admin-overlay hidden">
+    <div class="admin-shell">
+      <div class="admin-topbar">
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#fde68a;">គ្រប់គ្រងប្រព័ន្ធ (Admin)</div>
+          <div style="font-size:11px;color:#cbd5e1;">តន្រ្តីកណ្តោលជ្រុំ</div>
+        </div>
+        <div class="admin-topbar-actions">
+          <button id="openSettingsBtn" type="button" class="admin-icon-btn" title="ការកំណត់" aria-label="ការកំណត់">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button id="lockExitAdminBtn" type="button" class="admin-lock-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>ចាកចេញ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-scroll">
+        <!-- Financial Summary -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">កម្មវិធីសរុប</div>
+            <div id="finEvents" class="stat-value">0</div>
+          </div>
+          <div class="stat-card dark">
+            <div class="stat-label">តម្លៃសរុប ($)</div>
+            <div id="finTotal" class="stat-value" style="color:#fde68a;">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ប្រាក់កក់ ($)</div>
+            <div id="finDeposit" class="stat-value" style="color:#059669;">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ប្រាក់នៅសល់ ($)</div>
+            <div id="finBalance" class="stat-value" style="color:#d97706;">$0</div>
+          </div>
+        </div>
+
+        <button id="openAddGigBtn" type="button" class="btn-primary-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>+ បន្ថែមកម្មវិធីថ្មី</span>
+        </button>
+
+        <div id="adminGigList" class="cards-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: SECRET PIN LOGIN (NO PIN HINT)
+       ========================================================= -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div id="pinModalCard" class="modal-card pin-card">
+      <div class="pin-shield">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 style="font-size:16px;font-weight:700;">ចូលប្រើប្រាស់ប្រព័ន្ធគ្រប់គ្រង</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">សូមបញ្ចូលលេខកូដ PIN</p>
+
+      <div id="pinDots" class="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div id="pinErrorMsg" class="pin-error-msg"></div>
+
+      <div class="pin-keypad">
+        <button type="button" class="pin-key" data-pin="1">1</button>
+        <button type="button" class="pin-key" data-pin="2">2</button>
+        <button type="button" class="pin-key" data-pin="3">3</button>
+        <button type="button" class="pin-key" data-pin="4">4</button>
+        <button type="button" class="pin-key" data-pin="5">5</button>
+        <button type="button" class="pin-key" data-pin="6">6</button>
+        <button type="button" class="pin-key" data-pin="7">7</button>
+        <button type="button" class="pin-key" data-pin="8">8</button>
+        <button type="button" class="pin-key" data-pin="9">9</button>
+        <button type="button" id="pinCancelBtn" class="pin-key pin-key-text">បោះបង់</button>
+        <button type="button" class="pin-key" data-pin="0">0</button>
+        <button type="button" id="pinBackBtn" class="pin-key" aria-label="លុប">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LOGO LIGHTBOX PREVIEW
+       ========================================================= -->
+  <div id="logoPreviewModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:320px;background:linear-gradient(145deg,#0d0d12,#1a1610);border:1px solid rgba(245,158,11,0.45);padding:24px;text-align:center;">
+      <div id="largeLogoContainer" style="width:210px;height:210px;margin:0 auto 14px;border-radius:50%;background:#12100b;border:2px solid rgba(245,158,11,0.65);box-shadow:0 0 24px rgba(245,158,11,0.4);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;"></div>
+      <div class="brand-title" style="font-size:21px;">តន្រ្តីកណ្តោលជ្រុំ</div>
+      <div class="brand-subtitle" style="margin-bottom:16px;">KANDAL CHRUM BAND</div>
+      <button id="closeLogoPreviewBtn" type="button" class="btn-dark-gold" style="width:100%;">បិទ (Close)</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: ADD / EDIT GIG FORM (NO DRESS CODE / NO GEAR)
+       ========================================================= -->
+  <div id="gigFormModal" class="modal-backdrop sheet hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="formModalTitle">បន្ថែមកម្មវិធីថ្មី</h3>
+        <button id="closeFormBtn" type="button" class="modal-close-btn" aria-label="បិទ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="gigForm" class="modal-body">
+        <input type="hidden" id="fId" />
+
+        <div class="form-group">
+          <label class="form-label" for="fTitle">ឈ្មោះកម្មវិធី *</label>
+          <input id="fTitle" class="form-input" type="text" required placeholder="ឧ. ពិធីមង្គលការ លោក ដារ៉ា & កញ្ញា សុខា" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="fType">ប្រភេទកម្មវិធី *</label>
+            <select id="fType" class="form-input" required>
+              <option value="មង្គលការ">មង្គលការ</option>
+              <option value="ហាង/Pub">ហាង/Pub</option>
+              <option value="ជប់លៀង/ក្រុមហ៊ុន">ជប់លៀង/ក្រុមហ៊ុន</option>
+              <option value="Mini Concert">Mini Concert</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fStatus">ស្ថានភាព *</label>
+            <select id="fStatus" class="form-input" required>
+              <option value="confirmed">កក់រួច</option>
+              <option value="pending">រង់ចាំបញ្ជាក់</option>
+              <option value="completed">រួចរាល់</option>
+              <option value="cancelled">លុបចោល</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="fDate">កាលបរិច្ឆេទ *</label>
+            <input id="fDate" class="form-input" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fMeetTime">ម៉ោងជួបជុំ *</label>
+            <input id="fMeetTime" class="form-input" type="time" required value="16:30" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fPlayTime">ម៉ោងលេង *</label>
+            <input id="fPlayTime" class="form-input" type="time" required value="18:00" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fLocation">ទីតាំង *</label>
+          <input id="fLocation" class="form-input" type="text" required placeholder="ឧ. មជ្ឈមណ្ឌលកោះពេជ្រ, ភ្នំពេញ" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fMapsUrl">តំណ Google Maps (មិនបាច់ដាក់ក៏បាន)</label>
+          <input id="fMapsUrl" class="form-input" type="url" placeholder="https://maps.google.com/..." />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="fClientName">ឈ្មោះម្ចាស់កម្មវិធី</label>
+            <input id="fClientName" class="form-input" type="text" placeholder="ឧ. លោក ដារ៉ា" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fClientPhone">លេខទូរស័ព្ទ</label>
+            <input id="fClientPhone" class="form-input" type="tel" placeholder="012 345 678" />
+          </div>
+        </div>
+
+        <div class="price-box">
+          <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:8px;">តម្លៃ និងប្រាក់កក់ (USD $)</div>
+          <div class="form-row-3">
+            <div>
+              <label class="form-label" for="fTotalPrice">តម្លៃសរុប ($)</label>
+              <input id="fTotalPrice" class="form-input" type="number" min="0" step="1" value="0" />
+            </div>
+            <div>
+              <label class="form-label" for="fDeposit">ប្រាក់កក់ ($)</label>
+              <input id="fDeposit" class="form-input" type="number" min="0" step="1" value="0" />
+            </div>
+            <div>
+              <label class="form-label">នៅសល់</label>
+              <div id="fBalancePreview" class="form-input" style="font-weight:700;color:#b45309;text-align:center;background:#fff;">$0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelFormBtn" class="btn-secondary">បោះបង់</button>
+          <button type="submit" class="btn-dark-gold">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: ADMIN SETTINGS (CHANGE PIN & LOGO UPLOAD)
+       ========================================================= -->
+  <div id="settingsModal" class="modal-backdrop sheet hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>ការកំណត់ Logo &amp; PIN</h3>
+        <button id="closeSettingsBtn" type="button" class="modal-close-btn" aria-label="បិទ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h4>ប្តូររូប Logo (Upload PNG / JPG)</h4>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">ជ្រើសរើសរូបភាព Logo ពីទូរស័ព្ទ ឬត្រឡប់ទៅ Logo ពណ៌មាសដើមវិញ។</p>
+          <div class="form-row-2">
+            <label class="btn-dark-gold" style="text-align:center;cursor:pointer;display:block;">
+              ជ្រើសរើសរូបភាព
+              <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="resetLogoBtn" type="button" class="btn-secondary">ត្រឡប់ទៅ Logo ដើម</button>
+          </div>
+        </div>
+
+        <form id="changePinForm" class="settings-section">
+          <h4>ប្តូរលេខកូដ Admin PIN (យ៉ាងតិច ៤ ខ្ទង់)</h4>
+          <div class="form-group" style="margin-top:10px;">
+            <input id="newPinInput" class="form-input" type="password" inputmode="numeric" maxlength="4" required placeholder="បញ្ចូលលេខកូដ PIN ថ្មី (៤ ខ្ទង់)" />
+          </div>
+          <div class="form-group">
+            <input id="confirmPinInput" class="form-input" type="password" inputmode="numeric" maxlength="4" required placeholder="បញ្ជាក់លេខកូដ PIN ថ្មីម្តងទៀត" />
+          </div>
+          <button type="submit" class="btn-primary-gold" style="margin-bottom:0;">រក្សាទុកលេខកូដ PIN ថ្មី</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: DELETE CONFIRMATION
+       ========================================================= -->
+  <div id="deleteModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:320px;padding:22px;text-align:center;">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">បញ្ជាក់ការលុប</h3>
+      <p style="font-size:13px;color:var(--text-sub);margin-bottom:18px;">តើអ្នកពិតជាចង់លុបកម្មវិធី <strong id="deleteGigName"></strong> មែនទេ?</p>
+      <div class="form-actions">
+        <button id="cancelDeleteBtn" type="button" class="btn-secondary">បោះបង់</button>
+        <button id="confirmDeleteBtn" type="button" class="btn-danger">លុបចោល</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- =========================================================
+       PURE VANILLA JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. SAFE STORAGE HELPERS
+         ------------------------------------------------------- */
+      const KEYS = {
+        GIGS: 'kcb_gigs_v3',
+        SAVED: 'kcb_saved_v3',
+        PIN: 'kcb_pin_v3',
+        LOGO: 'kcb_logo_v3'
+      };
+
+      const DEFAULT_PIN = '8899';
+
+      function storageGet(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function storageSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Ignore storage quota or private mode errors gracefully
+        }
+      }
+
+      function storageRemove(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = storageGet(key, null);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      /* -------------------------------------------------------
+         2. CONSTANTS & INITIAL SAMPLE DATA (2026-2027)
+         ------------------------------------------------------- */
+      const KHMER_MONTHS = [
+        'មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា',
+        'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'
+      ];
+
+      const STATUS_MAP = {
+        confirmed: { label: 'កក់រួច', cls: 'badge-confirmed' },
+        pending:   { label: 'រង់ចាំបញ្ជាក់', cls: 'badge-pending' },
+        completed: { label: 'រួចរាល់', cls: 'badge-completed' },
+        cancelled: { label: 'លុបចោល', cls: 'badge-cancelled' }
+      };
+
+      const SAMPLE_GIGS = [
+        {
+          id: 'gig-1',
+          title: 'ពិធីមង្គលការ លោក ដារ៉ា & កញ្ញា សុខា',
+          type: 'មង្គលការ',
+          date: '2026-12-20',
+          meetTime: '16:30',
+          playTime: '18:00',
+          location: 'មជ្ឈមណ្ឌលកោះពេជ្រ (Hall G), ភ្នំពេញ',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Koh+Pich+Phnom+Penh',
+          status: 'confirmed',
+          clientName: 'លោក ដារ៉ា',
+          clientPhone: '012 889 900',
+          totalPrice: 550,
+          deposit: 250
+        },
+        {
+          id: 'gig-2',
+          title: 'Live Acoustic Night ប្រចាំសប្តាហ៍',
+          type: 'ហាង/Pub',
+          date: '2026-12-26',
+          meetTime: '19:00',
+          playTime: '20:00',
+          location: 'ភោជនីយដ្ឋាន តាខ្មៅ រីវើសាយ, ខេត្តកណ្តាល',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ta+Khmau+Kandal+Cambodia',
+          status: 'confirmed',
+          clientName: 'បង វិសាល',
+          clientPhone: '093 554 411',
+          totalPrice: 180,
+          deposit: 80
+        },
+        {
+          id: 'gig-3',
+          title: 'ជប់លៀងឆ្លងឆ្នាំក្រុមហ៊ុន Mekong Group',
+          type: 'ជប់លៀង/ក្រុមហ៊ុន',
+          date: '2026-12-30',
+          meetTime: '17:00',
+          playTime: '18:30',
+          location: 'ភោជនីយដ្ឋាន ជ្រោយចង្វារ, ភ្នំពេញ',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chroy+Changvar+Phnom+Penh',
+          status: 'pending',
+          clientName: 'កញ្ញា ម៉ាលី',
+          clientPhone: '016 772 233',
+          totalPrice: 450,
+          deposit: 150
+        },
+        {
+          id: 'gig-4',
+          title: 'Mini Concert អបអរឆ្នាំថ្មី ២០២៧',
+          type: 'Mini Concert',
+          date: '2027-01-08',
+          meetTime: '17:30',
+          playTime: '19:00',
+          location: 'ទីលានមាត់ទន្លេកំពង់ចាម, ខេត្តកំពង់ចាម',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kampong+Cham+Riverside+Cambodia',
+          status: 'confirmed',
+          clientName: 'លោក សុភ័ក្ត្រ',
+          clientPhone: '017 665 544',
+          totalPrice: 700,
+          deposit: 300
+        }
+      ];
+
+      /* -------------------------------------------------------
+         3. STATE
+         ------------------------------------------------------- */
+      let gigs = loadJSON(KEYS.GIGS, null);
+      if (!Array.isArray(gigs) || gigs.length === 0) {
+        gigs = SAMPLE_GIGS.map(function (g) { return Object.assign({}, g); });
+        storageSet(KEYS.GIGS, JSON.stringify(gigs));
+      }
+
+      let savedIds = new Set(loadJSON(KEYS.SAVED, ['gig-1']));
+      let adminPin = storageGet(KEYS.PIN, DEFAULT_PIN);
+      let customLogo = storageGet(KEYS.LOGO, null);
+
+      let typeFilter = 'all';
+      let searchQuery = '';
+      let calYear = 2026;
+      let calMonth = 11; // 0-indexed (11 = December)
+      let selectedCalDate = '2026-12-20';
+
+      let enteredPin = '';
+      let pendingDeleteId = null;
+      let tapCount = 0;
+      let tapTimer = null;
+
+      function persistGigs() {
+        gigs.sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+        storageSet(KEYS.GIGS, JSON.stringify(gigs));
+      }
+
+      function persistSaved() {
+        storageSet(KEYS.SAVED, JSON.stringify(Array.from(savedIds)));
+      }
+
+      /* -------------------------------------------------------
+         4. GOLD SVG EMBLEM GENERATOR
+         ------------------------------------------------------- */
+      function getDefaultLogoSVG(uid) {
+        return '<svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#92400e"/>' +
+          '<stop offset="30%" stop-color="#d97706"/>' +
+          '<stop offset="50%" stop-color="#fef08a"/>' +
+          '<stop offset="75%" stop-color="#b45309"/>' +
+          '<stop offset="100%" stop-color="#78350f"/>' +
+          '</linearGradient></defs>' +
+          '<path d="M 52 208 A 150 150 0 0 1 206 50" fill="none" stroke="url(#' + uid + ')" stroke-width="20"/>' +
+          '<path d="M 250 58 A 150 150 0 0 1 324 118" fill="none" stroke="url(#' + uid + ')" stroke-width="20"/>' +
+          '<path d="M 338 264 A 150 150 0 0 1 92 304" fill="none" stroke="url(#' + uid + ')" stroke-width="20"/>' +
+          '<g transform="rotate(-14 200 200)">' +
+          '<text x="200" y="138" text-anchor="middle" fill="url(#' + uid + ')" style="font-family:\'Moul\',serif;font-size:44px;font-weight:700;">តន្ត្រី</text>' +
+          '<text x="200" y="212" text-anchor="middle" fill="url(#' + uid + ')" style="font-family:\'Moul\',serif;font-size:54px;font-weight:700;">កណ្តោលជ្រុំ</text>' +
+          '<text x="235" y="252" text-anchor="middle" fill="url(#' + uid + ')" style="font-family:\'Kantumruy Pro\',sans-serif;font-size:18px;font-weight:700;letter-spacing:1px;">KANDAL CHRUM BAND</text>' +
+          '</g>' +
+          '<g transform="translate(174,274)" fill="url(#' + uid + ')">' +
+          '<ellipse cx="11" cy="40" rx="10" ry="7.5" transform="rotate(-20 11 40)"/>' +
+          '<ellipse cx="43" cy="35" rx="10" ry="7.5" transform="rotate(-20 43 35)"/>' +
+          '<rect x="17" y="5" width="6" height="35"/>' +
+          '<rect x="49" y="0" width="6" height="35"/>' +
+          '<polygon points="17,5 55,0 55,9 17,14"/>' +
+          '</g></svg>';
+      }
+
+      function renderLogos() {
+        const hdrBtn = document.getElementById('openLogoPreviewBtn');
+        const lrgBox = document.getElementById('largeLogoContainer');
+        if (customLogo) {
+          const img = '<img src="' + customLogo + '" alt="តន្រ្តីកណ្តោលជ្រុំ Logo" />';
+          hdrBtn.innerHTML = img;
+          lrgBox.innerHTML = img;
+        } else {
+          hdrBtn.innerHTML = getDefaultLogoSVG('hdrGoldSvg');
+          lrgBox.innerHTML = getDefaultLogoSVG('lrgGoldSvg');
+        }
+      }
+
+      /* -------------------------------------------------------
+         5. UTILITIES
+         ------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function parseDateParts(dateStr) {
+        if (!dateStr || dateStr.indexOf('-') === -1) return { y: 2026, m: 11, d: 1 };
+        const parts = dateStr.split('-').map(Number);
+        return { y: parts[0], m: parts[1] - 1, d: parts[2] };
+      }
+
+      function formatKhmerDate(dateStr) {
+        const p = parseDateParts(dateStr);
+        return 'ថ្ងៃទី ' + p.d + ' ខែ' + (KHMER_MONTHS[p.m] || '') + ' ឆ្នាំ ' + p.y;
+      }
+
+      function getCountdownText(dateStr, status) {
+        if (status === 'completed') return 'រួចរាល់';
+        if (status === 'cancelled') return 'បានលុបចោល';
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const p = parseDateParts(dateStr);
+        const target = new Date(p.y, p.m, p.d);
+        const diff = Math.round((target - today) / 86400000);
+        if (diff === 0) return 'ថ្ងៃនេះ!';
+        if (diff > 0) return 'នៅសល់ ' + diff + ' ថ្ងៃ';
+        return 'បានកន្លងផុត';
+      }
+
+      function getMapUrl(g) {
+        if (g.mapsUrl && g.mapsUrl.trim().indexOf('http') === 0) return g.mapsUrl.trim();
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((g.location || '') + ' Cambodia');
+      }
+
+      function showToast(msg, isError) {
+        const box = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast' + (isError ? ' error' : '');
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 2300);
+      }
+
+      function downloadICS(g) {
+        try {
+          const dClean = (g.date || '2026-12-20').replace(/-/g, '');
+          const tClean = (g.meetTime || '17:00').replace(/:/g, '') + '00';
+          const playParts = (g.playTime || '18:00').split(':').map(Number);
+          const endH = String((playParts[0] + 3) % 24).padStart(2, '0');
+          const endM = String(playParts[1] || 0).padStart(2, '0');
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Kandal Chrum Band//Schedule//KM',
+            'BEGIN:VEVENT',
+            'DTSTART:' + dClean + 'T' + tClean,
+            'DTEND:' + dClean + 'T' + endH + endM + '00',
+            'SUMMARY:តន្រ្តីកណ្តោលជ្រុំ - ' + (g.title || '').replace(/,/g, '\\,'),
+            'LOCATION:' + (g.location || '').replace(/,/g, '\\,'),
+            'DESCRIPTION:ម៉ោងជួបជុំ: ' + g.meetTime + ' | ម៉ោងលេង: ' + g.playTime,
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'kandal-chrum-' + (g.date || 'gig') + '.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('បានទាញយកឯកសារប្រតិទិន (.ics)!');
+        } catch (err) {
+          showToast('មិនអាចទាញយកឯកសារប្រតិទិនបានទេ', true);
+        }
+      }
+
+      function copyForTelegram(g) {
+        const text = [
+          '✨ តន្រ្តីកណ្តោលជ្រុំ (KANDAL CHRUM BAND) ✨',
+          '📌 កម្មវិធី៖ ' + g.title,
+          '📅 កាលបរិច្ឆេទ៖ ' + formatKhmerDate(g.date),
+          '⏰ ម៉ោងជួបជុំ៖ ' + g.meetTime + ' | ម៉ោងលេង៖ ' + g.playTime,
+          '📍 ទីតាំង៖ ' + g.location,
+          '🗺️ ផែនទី៖ ' + getMapUrl(g)
+        ].join('\n');
+
+        function fallbackCopy() {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('បាន Copy សារផ្ញើ Telegram រួចរាល់!');
+          } catch (e) {
+            showToast('មិនអាច Copy បានទេ', true);
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('បាន Copy សារផ្ញើ Telegram រួចរាល់!');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      /* -------------------------------------------------------
+         6. RENDERING
+         ------------------------------------------------------- */
+      function buildPublicCardHTML(g, showCountdown) {
+        const p = parseDateParts(g.date);
+        const st = STATUS_MAP[g.status] || STATUS_MAP.pending;
+        const isSaved = savedIds.has(g.id);
+        const mapUrl = getMapUrl(g);
+
+        return '<article class="gig-card">' +
+          '<div class="gig-card-top">' +
+            '<div class="date-badge">' +
+              '<span class="date-badge-month">' + (KHMER_MONTHS[p.m] || '') + '</span>' +
+              '<span class="date-badge-day">' + p.d + '</span>' +
+            '</div>' +
+            '<div class="gig-head-info">' +
+              '<div class="badges-row">' +
+                '<div class="badges-left">' +
+                  '<span class="badge badge-type">' + escapeHtml(g.type) + '</span>' +
+                  '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+                '</div>' +
+                '<button type="button" class="bookmark-btn ' + (isSaved ? 'saved' : '') + '" data-toggle-save="' + g.id + '" aria-label="រក្សាទុក">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' +
+                '</button>' +
+              '</div>' +
+              '<h3 class="gig-title">' + escapeHtml(g.title) + '</h3>' +
+            '</div>' +
+          '</div>' +
+          (showCountdown ? '<div class="countdown-pill">' + getCountdownText(g.date, g.status) + '</div>' : '') +
+          '<div class="gig-meta-box">' +
+            '<div class="meta-line">' +
+              '<span class="meta-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>' +
+              '<span>ម៉ោងជួបជុំ <strong>' + escapeHtml(g.meetTime) + '</strong> • ម៉ោងលេង <strong>' + escapeHtml(g.playTime) + '</strong></span>' +
+            '</div>' +
+            '<div class="meta-line">' +
+              '<span class="meta-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>' +
+              '<span>' + escapeHtml(g.location) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gig-actions">' +
+            '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="action-btn">ផែនទី</a>' +
+            '<button type="button" class="action-btn" data-download-ics="' + g.id + '">ប្រតិទិន</button>' +
+            '<button type="button" class="action-btn action-btn-tg" data-copy-tg="' + g.id + '">Copy ផ្ញើ Telegram</button>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderSchedule() {
+        const container = document.getElementById('gigList');
+        const q = searchQuery.trim().toLowerCase();
+        const list = gigs.filter(function (g) {
+          const matchType = typeFilter === 'all' || g.type === typeFilter;
+          const matchQ = !q ||
+            (g.title || '').toLowerCase().indexOf(q) !== -1 ||
+            (g.location || '').toLowerCase().indexOf(q) !== -1 ||
+            (g.type || '').toLowerCase().indexOf(q) !== -1;
+          return matchType && matchQ;
+        });
+
+        if (list.length === 0) {
+          container.innerHTML = '<div class="empty-state"><h3>មិនមានកម្មវិធីទេ</h3><p>សូមសាកល្បងប្តូរពាក្យស្វែងរក ឬប្រភេទកម្មវិធីផ្សេង។</p></div>';
+          return;
+        }
+        container.innerHTML = list.map(function (g) { return buildPublicCardHTML(g, false); }).join('');
+      }
+
+      function renderCalendar() {
+        document.getElementById('calendarMonthLabel').textContent = 'ខែ' + KHMER_MONTHS[calMonth] + ' ' + calYear;
+        const grid = document.getElementById('calendarGrid');
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<div></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          const dayGigs = gigs.filter(function (g) { return g.date === dateStr && g.status !== 'cancelled'; });
+          const isBooked = dayGigs.length > 0;
+          const isSelected = selectedCalDate === dateStr;
+          html += '<button type="button" class="cal-day' + (isBooked ? ' booked' : '') + (isSelected ? ' selected' : '') + '" data-cal-date="' + dateStr + '">' +
+            '<span>' + d + '</span>' +
+            (isBooked ? '<span class="cal-dot cal-dot-booked"></span>' : '') +
+          '</button>';
+        }
+        grid.innerHTML = html;
+
+        const out = document.getElementById('calendarDayOutput');
+        const selectedGigs = gigs.filter(function (g) { return g.date === selectedCalDate && g.status !== 'cancelled'; });
+        if (selectedGigs.length > 0) {
+          out.innerHTML = selectedGigs.map(function (g) { return buildPublicCardHTML(g, false); }).join('');
+        } else {
+          out.innerHTML = '<div class="available-banner">' +
+            '<h3>ថ្ងៃនេះទំនេរ — អាចទទួលកក់បាន</h3>' +
+            '<p>' + formatKhmerDate(selectedCalDate) + '</p>' +
+          '</div>';
+        }
+      }
+
+      function renderSaved() {
+        const container = document.getElementById('savedList');
+        const savedList = gigs.filter(function (g) { return savedIds.has(g.id); });
+
+        const badge = document.getElementById('navSavedBadge');
+        if (savedList.length > 0) {
+          badge.textContent = savedList.length;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        if (savedList.length === 0) {
+          container.innerHTML = '<div class="empty-state"><h3>មិនទាន់មានកម្មវិធីដែលបានរក្សាទុកទេ</h3><p>ចុចរូប Bookmark លើកម្មវិធីណាមួយ ដើម្បីរក្សាទុក។</p></div>';
+          return;
+        }
+        container.innerHTML = savedList.map(function (g) { return buildPublicCardHTML(g, true); }).join('');
+      }
+
+      function renderAdmin() {
+        const active = gigs.filter(function (g) { return g.status !== 'cancelled'; });
+        let total = 0, dep = 0;
+        active.forEach(function (g) {
+          total += Number(g.totalPrice) || 0;
+          dep += Number(g.deposit) || 0;
+        });
+        const bal = Math.max(0, total - dep);
+
+        document.getElementById('finEvents').textContent = gigs.length;
+        document.getElementById('finTotal').textContent = '$' + total.toLocaleString();
+        document.getElementById('finDeposit').textContent = '$' + dep.toLocaleString();
+        document.getElementById('finBalance').textContent = '$' + bal.toLocaleString();
+
+        const list = document.getElementById('adminGigList');
+        if (gigs.length === 0) {
+          list.innerHTML = '<div class="empty-state"><h3>មិនទាន់មានកម្មវិធីទេ</h3></div>';
+          return;
+        }
+
+        list.innerHTML = gigs.map(function (g) {
+          const st = STATUS_MAP[g.status] || STATUS_MAP.pending;
+          const p = Number(g.totalPrice) || 0;
+          const d = Number(g.deposit) || 0;
+          const b = Math.max(0, p - d);
+          const cleanPhone = (g.clientPhone || '').replace(/\s+/g, '');
+
+          return '<div class="admin-gig-card">' +
+            '<div class="admin-gig-head">' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">' +
+                  '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+                  '<span style="font-size:11px;color:var(--text-muted);">' + escapeHtml(g.date) + ' • ' + escapeHtml(g.playTime) + '</span>' +
+                '</div>' +
+                '<div style="font-size:14px;font-weight:700;">' + escapeHtml(g.title) + '</div>' +
+                '<div style="font-size:12px;color:var(--text-muted);">' + escapeHtml(g.location) + '</div>' +
+              '</div>' +
+              '<div class="admin-gig-btns">' +
+                '<button type="button" class="btn-sm-icon btn-edit" data-edit-id="' + g.id + '" title="កែប្រែ">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+                '</button>' +
+                '<button type="button" class="btn-sm-icon btn-del" data-delete-id="' + g.id + '" title="លុប">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="finance-strip">' +
+              '<div class="client-row">' +
+                '<span>ម្ចាស់កម្មវិធី៖ <strong>' + escapeHtml(g.clientName || '-') + '</strong></span>' +
+                (cleanPhone ? '<a href="tel:' + cleanPhone + '" class="call-btn">តេ: ' + escapeHtml(g.clientPhone) + '</a>' : '') +
+              '</div>' +
+              '<div class="money-row">' +
+                '<span>តម្លៃសរុប: <strong>$' + p + '</strong></span>' +
+                '<span>កក់រួច: <strong style="color:#059669;">$' + d + '</strong></span>' +
+                '<span>នៅសល់: <strong style="color:#d97706;">$' + b + '</strong></span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSchedule();
+        renderCalendar();
+        renderSaved();
+        renderAdmin();
+      }
+
+      /* -------------------------------------------------------
+         7. SECRET ADMIN PIN & NAVIGATION
+         ------------------------------------------------------- */
+      function openPinModal() {
+        enteredPin = '';
+        document.getElementById('pinErrorMsg').textContent = '';
+        updatePinDots();
+        document.getElementById('pinModal').classList.remove('hidden');
+      }
+
+      function closePinModal() {
+        enteredPin = '';
+        document.getElementById('pinModal').classList.add('hidden');
+      }
+
+      function updatePinDots() {
+        const dots = document.querySelectorAll('#pinDots .pin-dot');
+        dots.forEach(function (dot, idx) {
+          if (idx < enteredPin.length) dot.classList.add('filled');
+          else dot.classList.remove('filled');
+        });
+      }
+
+      function pressPinDigit(d) {
+        if (enteredPin.length >= 4) return;
+        enteredPin += d;
+        document.getElementById('pinErrorMsg').textContent = '';
+        updatePinDots();
+
+        if (enteredPin.length === 4) {
+          setTimeout(function () {
+            if (enteredPin === adminPin) {
+              closePinModal();
+              document.getElementById('adminPanelOverlay').classList.remove('hidden');
+              renderAdmin();
+              showToast('សូមស្វាគមន៍មកកាន់ប្រព័ន្ធគ្រប់គ្រង!');
+            } else {
+              const card = document.getElementById('pinModalCard');
+              card.classList.remove('shake');
+              void card.offsetWidth;
+              card.classList.add('shake');
+              document.getElementById('pinErrorMsg').textContent = 'លេខកូដ PIN មិនត្រឹមត្រូវទេ';
+              enteredPin = '';
+              updatePinDots();
+            }
+          }, 120);
+        }
+      }
+
+      // Secret 5-tap on band title
+      document.getElementById('secretBrandTrigger').addEventListener('click', function () {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          openPinModal();
+          return;
+        }
+        tapTimer = setTimeout(function () { tapCount = 0; }, 2500);
+      });
+
+      document.querySelectorAll('.pin-key[data-pin]').forEach(function (btn) {
+        btn.addEventListener('click', function () { pressPinDigit(btn.dataset.pin); });
+      });
+
+      document.getElementById('pinCancelBtn').addEventListener('click', closePinModal);
+      document.getElementById('pinBackBtn').addEventListener('click', function () {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+      });
+
+      document.getElementById('lockExitAdminBtn').addEventListener('click', function () {
+        document.getElementById('adminPanelOverlay').classList.add('hidden');
+        switchTab('schedule');
+        showToast('បានចាក់សោផ្ទាំងគ្រប់គ្រងរួចរាល់');
+      });
+
+      /* -------------------------------------------------------
+         8. TAB SWITCHING & FILTERS
+         ------------------------------------------------------- */
+      function switchTab(target) {
+        document.querySelectorAll('.nav-item[data-tab]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === target);
+        });
+        ['schedule', 'calendar', 'saved'].forEach(function (t) {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+      }
+
+      document.querySelectorAll('.nav-item[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderSchedule();
+      });
+      clearSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSchedule();
+      });
+
+      document.getElementById('typeFilterBar').addEventListener('click', function (e) {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        typeFilter = pill.dataset.type;
+        document.querySelectorAll('.filter-pill').forEach(function (p) {
+          p.classList.toggle('active', p === pill);
+        });
+        renderSchedule();
+      });
+
+      /* -------------------------------------------------------
+         9. CALENDAR EVENTS
+         ------------------------------------------------------- */
+      document.getElementById('prevMonthBtn').addEventListener('click', function () {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+      });
+      document.getElementById('nextMonthBtn').addEventListener('click', function () {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+      });
+      document.getElementById('todayBtn').addEventListener('click', function () {
+        const now = new Date();
+        calYear = now.getFullYear();
+        calMonth = now.getMonth();
+        selectedCalDate = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        renderCalendar();
+      });
+      document.getElementById('calendarGrid').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-cal-date]');
+        if (!btn) return;
+        selectedCalDate = btn.dataset.calDate;
+        renderCalendar();
+      });
+
+      /* -------------------------------------------------------
+         10. ADD / EDIT / DELETE GIGS & SETTINGS
+         ------------------------------------------------------- */
+      function updateBalancePreview() {
+        const p = Number(document.getElementById('fTotalPrice').value) || 0;
+        const d = Number(document.getElementById('fDeposit').value) || 0;
+        document.getElementById('fBalancePreview').textContent = '$' + Math.max(0, p - d);
+      }
+
+      function openFormModal(g) {
+        document.getElementById('gigForm').reset();
+        if (g) {
+          document.getElementById('formModalTitle').textContent = 'កែប្រែព័ត៌មានកម្មវិធី';
+          document.getElementById('fId').value = g.id;
+          document.getElementById('fTitle').value = g.title || '';
+          document.getElementById('fType').value = g.type || 'មង្គលការ';
+          document.getElementById('fStatus').value = g.status || 'confirmed';
+          document.getElementById('fDate').value = g.date || '';
+          document.getElementById('fMeetTime').value = g.meetTime || '16:30';
+          document.getElementById('fPlayTime').value = g.playTime || '18:00';
+          document.getElementById('fLocation').value = g.location || '';
+          document.getElementById('fMapsUrl').value = g.mapsUrl || '';
+          document.getElementById('fClientName').value = g.clientName || '';
+          document.getElementById('fClientPhone').value = g.clientPhone || '';
+          document.getElementById('fTotalPrice').value = g.totalPrice || 0;
+          document.getElementById('fDeposit').value = g.deposit || 0;
+        } else {
+          document.getElementById('formModalTitle').textContent = 'បន្ថែមកម្មវិធីថ្មី';
+          document.getElementById('fId').value = '';
+          document.getElementById('fDate').value = '2026-12-27';
+          document.getElementById('fTotalPrice').value = 0;
+          document.getElementById('fDeposit').value = 0;
+        }
+        updateBalancePreview();
+        document.getElementById('gigFormModal').classList.remove('hidden');
+      }
+
+      document.getElementById('openAddGigBtn').addEventListener('click', function () { openFormModal(null); });
+      document.getElementById('closeFormBtn').addEventListener('click', function () { document.getElementById('gigFormModal').classList.add('hidden'); });
+      document.getElementById('cancelFormBtn').addEventListener('click', function () { document.getElementById('gigFormModal').classList.add('hidden'); });
+      document.getElementById('fTotalPrice').addEventListener('input', updateBalancePreview);
+      document.getElementById('fDeposit').addEventListener('input', updateBalancePreview);
+
+      document.getElementById('gigForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const id = document.getElementById('fId').value;
+        const payload = {
+          title: document.getElementById('fTitle').value.trim(),
+          type: document.getElementById('fType').value,
+          status: document.getElementById('fStatus').value,
+          date: document.getElementById('fDate').value,
+          meetTime: document.getElementById('fMeetTime').value,
+          playTime: document.getElementById('fPlayTime').value,
+          location: document.getElementById('fLocation').value.trim(),
+          mapsUrl: document.getElementById('fMapsUrl').value.trim(),
+          clientName: document.getElementById('fClientName').value.trim(),
+          clientPhone: document.getElementById('fClientPhone').value.trim(),
+          totalPrice: Number(document.getElementById('fTotalPrice').value) || 0,
+          deposit: Number(document.getElementById('fDeposit').value) || 0
+        };
+
+        if (id) {
+          const idx = gigs.findIndex(function (x) { return x.id === id; });
+          if (idx > -1) gigs[idx] = Object.assign({ id: id }, payload);
+          showToast('បានកែប្រែកម្មវិធីរួចរាល់!');
+        } else {
+          gigs.push(Object.assign({ id: 'gig-' + Date.now() }, payload));
+          showToast('បានបន្ថែមកម្មវិធីថ្មីរួចរាល់!');
+        }
+        persistGigs();
+        renderAll();
+        document.getElementById('gigFormModal').classList.add('hidden');
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', function () {
+        pendingDeleteId = null;
+        document.getElementById('deleteModal').classList.add('hidden');
+      });
+      document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+        if (!pendingDeleteId) return;
+        gigs = gigs.filter(function (g) { return g.id !== pendingDeleteId; });
+        savedIds.delete(pendingDeleteId);
+        persistGigs();
+        persistSaved();
+        renderAll();
+        pendingDeleteId = null;
+        document.getElementById('deleteModal').classList.add('hidden');
+        showToast('បានលុបកម្មវិធីរួចរាល់!');
+      });
+
+      // Settings Modal
+      document.getElementById('openSettingsBtn').addEventListener('click', function () {
+        document.getElementById('settingsModal').classList.remove('hidden');
+      });
+      document.getElementById('closeSettingsBtn').addEventListener('click', function () {
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
+
+      document.getElementById('logoFileInput').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          customLogo = ev.target.result;
+          storageSet(KEYS.LOGO, customLogo);
+          renderLogos();
+          showToast('បានប្តូររូប Logo ថ្មីរួចរាល់!');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('resetLogoBtn').addEventListener('click', function () {
+        customLogo = null;
+        storageRemove(KEYS.LOGO);
+        renderLogos();
+        showToast('បានត្រឡប់ទៅ Logo ដើមវិញ!');
+      });
+
+      document.getElementById('changePinForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const np = document.getElementById('newPinInput').value.trim();
+        const cp = document.getElementById('confirmPinInput').value.trim();
+        if (!/^\d{4}$/.test(np)) {
+          showToast('លេខកូដ PIN ត្រូវតែជាលេខ ៤ ខ្ទង់', true);
+          return;
+        }
+        if (np !== cp) {
+          showToast('ការបញ្ជាក់លេខកូដ PIN មិនត្រូវគ្នាទេ', true);
+          return;
+        }
+        adminPin = np;
+        storageSet(KEYS.PIN, adminPin);
+        e.target.reset();
+        showToast('បានប្តូរលេខកូដ PIN ថ្មីដោយជោគជ័យ!');
+      });
+
+      // Logo Preview Lightbox
+      document.getElementById('openLogoPreviewBtn').addEventListener('click', function () {
+        document.getElementById('logoPreviewModal').classList.remove('hidden');
+      });
+      document.getElementById('closeLogoPreviewBtn').addEventListener('click', function () {
+        document.getElementById('logoPreviewModal').classList.add('hidden');
+      });
+      document.getElementById('logoPreviewModal').addEventListener('click', function (e) {
+        if (e.target.id === 'logoPreviewModal') e.target.classList.add('hidden');
+      });
+
+      // Delegated Card Clicks
+      document.addEventListener('click', function (e) {
+        const saveBtn = e.target.closest('[data-toggle-save]');
+        if (saveBtn) {
+          const id = saveBtn.dataset.toggleSave;
+          if (savedIds.has(id)) {
+            savedIds.delete(id);
+            showToast('បានដកចេញពីបញ្ជីរក្សាទុក');
+          } else {
+            savedIds.add(id);
+            showToast('បានរក្សាទុកកម្មវិធីរួចរាល់!');
+          }
+          persistSaved();
+          renderAll();
+          return;
+        }
+
+        const icsBtn = e.target.closest('[data-download-ics]');
+        if (icsBtn) {
+          const g = gigs.find(function (x) { return x.id === icsBtn.dataset.downloadIcs; });
+          if (g) downloadICS(g);
+          return;
+        }
+
+        const tgBtn = e.target.closest('[data-copy-tg]');
+        if (tgBtn) {
+          const g = gigs.find(function (x) { return x.id === tgBtn.dataset.copyTg; });
+          if (g) copyForTelegram(g);
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) {
+          const g = gigs.find(function (x) { return x.id === editBtn.dataset.editId; });
+          if (g) openFormModal(g);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) {
+          const g = gigs.find(function (x) { return x.id === delBtn.dataset.deleteId; });
+          if (g) {
+            pendingDeleteId = g.id;
+            document.getElementById('deleteGigName').textContent = g.title;
+            document.getElementById('deleteModal').classList.remove('hidden');
+          }
+        }
+      });
+
+      /* -------------------------------------------------------
+         11. BOOTSTRAP
+         ------------------------------------------------------- */
+      renderLogos();
+      renderAll();
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+          openPinModal();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
